@@ -2,21 +2,25 @@ import React from 'react'
 import UseForm from '../componentes/UseForm.jsx'
 
 const Formulario = () => {
-  const { DataCapture, setDataCapture, user } = UseForm()
+  const { DataCapture, enviarData, user } = UseForm()
   return (
-    <div className='flex flex-col items-center justify-center h-screen'>
+    <div className='flex flex-col items-center justify-center min-h-screen'>
       <div className='w-full max-w-md bg-white rounded-lg shadow-md p-6'>
-        <h2 className='text-2xl font-bold text-gray-900 mb-4'>Sign Up</h2>
+        <h2 className='text-2xl font-bold text-gray-900 mb-4'>
+          Registro de Usuario
+        </h2>
         <form
           className='flex flex-col'
           onSubmit={(e) => {
-            setDataCapture(e)
+            enviarData(e)
+            console.log(user)
           }}
         >
           <input
             placeholder='First Name'
             className='bg-gray-100 text-gray-900 border-0 rounded-md p-2 mb-4 focus:bg-gray-200 focus:outline-none focus:ring-1 focus:ring-blue-500 transition ease-in-out duration-150'
             type='text'
+            name='primerNombre'
             onChange={(e) => {
               DataCapture(e)
             }}
@@ -25,6 +29,7 @@ const Formulario = () => {
             placeholder='Last Name'
             className='bg-gray-100 text-gray-900 border-0 rounded-md p-2 mb-4 focus:bg-gray-200 focus:outline-none focus:ring-1 focus:ring-blue-500 transition ease-in-out duration-150'
             type='text'
+            name='apellido'
             onChange={(e) => {
               DataCapture(e)
             }}
@@ -33,6 +38,7 @@ const Formulario = () => {
             placeholder='Email'
             className='bg-gray-100 text-gray-900 border-0 rounded-md p-2 mb-4 focus:bg-gray-200 focus:outline-none focus:ring-1 focus:ring-blue-500 transition ease-in-out duration-150'
             type='email'
+            name='email'
             onChange={(e) => {
               DataCapture(e)
             }}
@@ -41,6 +47,7 @@ const Formulario = () => {
             placeholder='Confirm Email'
             className='bg-gray-100 text-gray-900 border-0 rounded-md p-2 mb-4 focus:bg-gray-200 focus:outline-none focus:ring-1 focus:ring-blue-500 transition ease-in-out duration-150'
             type='email'
+            name='confirmEmail'
             onChange={(e) => {
               DataCapture(e)
             }}
@@ -49,6 +56,7 @@ const Formulario = () => {
             placeholder='Password'
             className='bg-gray-100 text-gray-900 border-0 rounded-md p-2 mb-4 focus:bg-gray-200 focus:outline-none focus:ring-1 focus:ring-blue-500 transition ease-in-out duration-150'
             type='password'
+            name='password'
             onChange={(e) => {
               DataCapture(e)
             }}
@@ -57,6 +65,7 @@ const Formulario = () => {
             placeholder='Confirm Password'
             className='bg-gray-100 text-gray-900 border-0 rounded-md p-2 mb-4 focus:bg-gray-200 focus:outline-none focus:ring-1 focus:ring-blue-500 transition ease-in-out duration-150'
             type='password'
+            name='confirmPassword'
             onChange={(e) => {
               DataCapture(e)
             }}
@@ -70,6 +79,7 @@ const Formulario = () => {
           <select
             className='bg-gray-100 text-gray-900 border-0 rounded-md p-2 mb-4 focus:bg-gray-200 focus:outline-none focus:ring-1 focus:ring-blue-500 transition ease-in-out duration-150'
             id='gender'
+            name='genero'
             onChange={(e) => {
               DataCapture(e)
             }}
@@ -85,13 +95,14 @@ const Formulario = () => {
             className='bg-gray-100 text-gray-900 border-0 rounded-md p-2'
             id='age'
             type='date'
+            name='edad'
             onChange={(e) => {
               DataCapture(e)
             }}
           />
-          <p className='text-gray-900 mt-4'>
+          <p className='text-gray-900 space-x-4 mt-4'>
             Ya tienes una cuente?
-            <a className='text-sm text-blue-500 -200 hover:underline mt-4' href='#'>
+            <a className='text-sm text-blue-500 hover:underline mt-4' href='#'>
               Login
             </a>
           </p>
@@ -103,7 +114,7 @@ const Formulario = () => {
           </button>
         </form>
       </div>
-      <pre>{JSON.stringify(user, null, 2)}</pre>
+      <pre className='mt-4'>{JSON.stringify(user, null, 2)}</pre>
     </div>
   )
 }

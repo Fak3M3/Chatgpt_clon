@@ -26,19 +26,23 @@ const UseForm = () => {
       alert(errores.current.mensaje)
       return false
     }
+    errores.current.mensaje = ''
+    alert('Validacion exitosa')
+    return true
   }
 
-  const setDataCapture = (e) => {
+  const enviarData = (e) => {
     e.preventDefault()
     if (!validateData()) {
-      return
+      return false
     }
     alert('Envio de formulario exitosos')
+    return true
   }
 
   return {
     DataCapture,
-    setDataCapture,
+    enviarData,
     user
   }
 }
