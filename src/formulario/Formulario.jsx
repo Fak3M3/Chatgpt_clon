@@ -13,7 +13,6 @@ const Formulario = () => {
           className='flex flex-col'
           onSubmit={(e) => {
             enviarData(e)
-            console.log(user)
           }}
         >
           <input
